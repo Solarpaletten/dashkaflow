@@ -1,0 +1,277 @@
+/* ════════════════════════════════════════════════════════════════════
+   v3.1 — EAR MODE STYLES
+   Append this block at the end of app/globals.css
+   ════════════════════════════════════════════════════════════════════ */
+
+.ear-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4rem 1.5rem 2rem;
+  gap: 1.5rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.ear-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.ear-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.ear-subtitle {
+  margin-top: 0.4rem;
+  color: var(--fg-dim, #94a0b1);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.ear-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.ear-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.ear-label {
+  color: var(--fg-dim, #94a0b1);
+  font-weight: 500;
+}
+
+.ear-select {
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, #2d3340);
+  background: var(--surface, #1a1d24);
+  color: var(--fg, #f0f3f8);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-width: 8rem;
+}
+
+.ear-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ear-toggle {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, #2d3340);
+  background: var(--surface, #1a1d24);
+  color: var(--fg, #f0f3f8);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 5.5rem;
+}
+
+.ear-toggle:hover {
+  border-color: var(--accent, #f59e0b);
+  color: var(--accent, #f59e0b);
+}
+
+.ear-toggle.is-on {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--accent, #f59e0b);
+  color: var(--accent, #f59e0b);
+}
+
+.ear-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--fg-dim, #94a0b1);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.ear-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg-dim, #94a0b1);
+  opacity: 0.5;
+}
+
+.ear-dot.is-live {
+  background: #ef4444;
+  opacity: 1;
+  animation: earLivePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes earLivePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.25); opacity: 0.7; }
+}
+
+.ear-status-text {
+  font-variant: small-caps;
+}
+
+.ear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.2rem 2.8rem;
+  min-width: 18rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+  font-family: inherit;
+}
+
+.ear-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ear-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ear-btn-start {
+  background: var(--accent, #f59e0b);
+  color: #1a1d24;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+}
+
+.ear-btn-start:hover {
+  background: var(--accent-strong, #ea580c);
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
+  color: #fff;
+}
+
+.ear-btn-stop {
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+.ear-btn-icon {
+  font-size: 1.05em;
+}
+
+.ear-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--fg-dim, #94a0b1);
+  border-top-color: var(--fg, #f0f3f8);
+  border-radius: 50%;
+  animation: earSpin 0.8s linear infinite;
+}
+
+@keyframes earSpin {
+  to { transform: rotate(360deg); }
+}
+
+.ear-error {
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  color: #ef4444;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ear-latency {
+  font-size: 0.85rem;
+  color: var(--fg-dim, #94a0b1);
+  font-variant-numeric: tabular-nums;
+}
+
+.ear-recent {
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface, #1a1d24);
+  border: 1px solid var(--border, #2d3340);
+  border-radius: 12px;
+}
+
+.ear-recent-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-dim, #94a0b1);
+  margin-bottom: 0.85rem;
+}
+
+.ear-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ear-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg, #0f1115);
+  border-radius: 8px;
+  animation: earPairFadeIn 0.3s ease-out;
+}
+
+@keyframes earPairFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ear-pair-source {
+  font-size: 0.85rem;
+  color: var(--fg-dim, #94a0b1);
+  font-style: italic;
+}
+
+.ear-pair-translated {
+  font-size: 0.95rem;
+  color: var(--fg, #f0f3f8);
+  font-weight: 500;
+}
+
+.ear-footer {
+  margin-top: 2rem;
+}
+
+.ear-back-link {
+  color: var(--fg-dim, #94a0b1);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ear-back-link:hover {
+  color: var(--accent, #f59e0b);
+}
